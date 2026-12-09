@@ -1,13 +1,16 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% load bootstrap3 %}
+{% load django_bootstrap5 %}
 
 {% block content %}
 	<h1>{% trans "Cronjob" %}{% if object %} {{object}}{% endif %}</h1>
-	<form method="post" class="form-horizontal" enctype="multipart/form-data" role="form">
+	<form method="post" enctype="multipart/form-data" role="form">
 		{% csrf_token %}
 		{% bootstrap_form form layout='horizontal' %}
-		{% buttons layout='horizontal' submit='OK' %}
-		{% endbuttons %}
+		<div class="row">
+			<div class="offset-sm-2 col-sm-10">
+				{% bootstrap_button button_type="submit" content="OK" %}
+			</div>
+		</div>
 	</form>
 {% endblock %}

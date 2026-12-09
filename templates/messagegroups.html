@@ -1,7 +1,7 @@
 {% if messages %}
 	{% for key, values in messages.items %}
-		<div class="alert alert-{{ key.1 }} fade in">
-			 <button type="button" class="close" data-dismiss="alert">×</button>
+		<div class="alert alert-{{ key.1 }} alert-dismissible fade show" role="alert">
+			 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 			{{ values|join:"<br>" }}
 		</div>
 	{% endfor %}

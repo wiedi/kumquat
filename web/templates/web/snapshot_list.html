@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% load bootstrap3 %}
+{% load django_bootstrap5 %}
 
 {% block content %}
 	<h1>{% blocktrans %}Snapshots for {{ vhost }}{% endblocktrans %}</h1>
 
 	{% bootstrap_messages %}
 
-	<a href="{% url "web_vhost_snapshot_add" vhost.pk %}" class="btn btn-success pull-right">{% bootstrap_icon "plus" %} New</a>
+	<a href="{% url "web_vhost_snapshot_add" vhost.pk %}" class="btn btn-success float-end mb-2"><i class="bi bi-plus-lg"></i> New</a>
 
 	{% if object_list %}
-	<table class="table table-striped table-condensed table-hover">
+	<table class="table table-striped table-sm table-hover">
 		<thead>
 		<tr>
 			<th>{% trans "Name" %}</th>
@@ -24,16 +24,16 @@
 			<td>{{ snapshot.name }}</a></td>
 			<td>{{ snapshot.creation|date:"SHORT_DATETIME_FORMAT" }}</a></td>
 			<td>
-				<form action="{% url "web_vhost_snapshot_rollback" vhost.pk snapshot.name %}" method="post" class="pull-left confirm-delete" data-name="{% trans "Rollback" %}" data-value="{{ snapshot.name }}">
+				<form action="{% url "web_vhost_snapshot_rollback" vhost.pk snapshot.name %}" method="post" class="float-start confirm-delete" data-name="{% trans "Rollback" %}" data-value="{{ snapshot.name }}">
 					{% csrf_token %}
-					<input type="submit" value="{% trans "Rollback" %}" class="btn btn-xs btn-default"/>
+					<input type="submit" value="{% trans "Rollback" %}" class="btn btn-sm btn-secondary"/>
 				</form>
 			</td>
 			<td>
 				{% if snapshot.user_created %}
-				<form action="{% url "web_vhost_snapshot_delete" vhost.pk snapshot.name %}" method="post" class="pull-left confirm-delete" data-name="{% trans "Delete Snapshot" %}" data-value="{{ snapshot.name }}">
+				<form action="{% url "web_vhost_snapshot_delete" vhost.pk snapshot.name %}" method="post" class="float-start confirm-delete" data-name="{% trans "Delete Snapshot" %}" data-value="{{ snapshot.name }}">
 					{% csrf_token %}
-					<input type="submit" value="{% trans "Delete" %}" class="btn btn-xs btn-danger"/>
+					<input type="submit" value="{% trans "Delete" %}" class="btn btn-sm btn-danger"/>
 				</form>
 				{% endif %}
 			</td>

@@ -33,7 +33,7 @@ INSTALLED_APPS = (
 	'django.contrib.sessions',
 	'django.contrib.messages',
 	'django.contrib.staticfiles',
-	'bootstrap3',
+	'django_bootstrap5',
 	'messagegroups',
 	'annoying',
 	'kumquat',
@@ -81,13 +81,16 @@ TEMPLATES = [
 	},
 ]
 
-BOOTSTRAP3 = {
-	'jquery_url': '/static/jquery.min.js',
-	'base_url': '/static/bootstrap/',
-	'css_url': '/static/bootstrap/bootstrap.min.css',
-	'theme_url': '/static/bootstrap/bootstrap-theme.min.css',
-	'javascript_url': '/static/bootstrap/bootstrap.min.js',
-	'include_jquery': True,
+
+
+BOOTSTRAP5 = {
+	"css_url": {
+		"url": "/static/css/bootstrap.min.css",
+	},
+	"javascript_url": {
+		"url": "/static/js/bootstrap.bundle.min.js",
+	},
+	"color_mode": "light",
 }
 
 # Database

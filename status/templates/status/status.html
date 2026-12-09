@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% load bootstrap3 %}
+{% load django_bootstrap5 %}
 
 {% block content %}
 
 <h1>{% trans "Overview" %}</h1>
 
 
-<table class="table table-bordered table-hover">
+<table class="table table-bordered table-hover table-sm">
 <tbody>
 	<tr><th>Hostname</th><td>{{info.hostname}}</td></tr>
 	
@@ -21,9 +21,9 @@
 	<tr>
 		<th>Load</th>
 		<td>
-			<span class="badge">{{info.loadavg.0|floatformat}}</span>
-			<span class="badge">{{info.loadavg.1|floatformat}}</span>
-			<span class="badge">{{info.loadavg.2|floatformat}}</span>
+			<span class="badge text-bg-secondary">{{info.loadavg.0|floatformat}}</span>
+			<span class="badge text-bg-secondary">{{info.loadavg.1|floatformat}}</span>
+			<span class="badge text-bg-secondary">{{info.loadavg.2|floatformat}}</span>
 		</td>
 	</tr>
 	
@@ -35,7 +35,7 @@
 		<th>Disk</th>
 		<td>
 			<div class="progress">
-			  <div class="progress-bar progress-bar-striped" role="progressbar" style="width: {{info.disk.use}}%; min-width: 110px">
+			  <div class="progress-bar progress-bar-striped bg-secondary" role="progressbar" style="width: {{info.disk.use}}%; min-width: 110px">
 			    {{info.disk.used|filesizeformat}} / {{info.disk.size|filesizeformat}}
 			  </div>
 			</div>
@@ -47,7 +47,7 @@
 		<th>RAM</th>
 		<td>
 			<div class="progress">
-			  <div class="progress-bar progress-bar-striped" role="progressbar" style="width: {{info.mem.mem_use}}%; min-width: 110px">
+			  <div class="progress-bar progress-bar-striped bg-secondary" role="progressbar" style="width: {{info.mem.mem_use}}%; min-width: 110px">
 			    {{info.mem.mem_used|filesizeformat}} / {{info.mem.mem_cap|filesizeformat}}
 			  </div>
 			</div>
@@ -58,7 +58,7 @@
 		<th>Swap</th>
 		<td>
 			<div class="progress">
-			  <div class="progress-bar progress-bar-striped" role="progressbar" style="width: {{info.mem.swap_use}}%; min-width: 110px">
+			  <div class="progress-bar progress-bar-striped bg-secondary" role="progressbar" style="width: {{info.mem.swap_use}}%; min-width: 110px">
 			    {{info.mem.swap_used|filesizeformat}} / {{info.mem.swap_cap|filesizeformat}}
 			  </div>
 			</div>
@@ -81,13 +81,13 @@
 			<td><a href="{% url "web_vhost_update" le.vhost.pk %}">{{ le.vhost }}</a></td>
 			<td>
 			{% if le.vhost.letsencrypt_state == 'REQUEST' %}
-				<span class="label label-info">
+				<span class="badge text-bg-info">
 					{% trans "Requesting" %}
 			{% elif le.vhost.letsencrypt_state == 'VALID' %}
-				<span class="label label-success">
+				<span class="badge text-bg-success">
 					{% trans "Valid" %}
 			{% elif le.vhost.letsencrypt_state == 'RENEW' %}
-				<span class="label label-warning">
+				<span class="badge text-bg-warning">
 					{% trans "Renewing" %}
 			{% endif %}
 				</span>

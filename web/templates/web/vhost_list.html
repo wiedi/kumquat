@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% load bootstrap3 %}
+{% load django_bootstrap5 %}
 
 {% block content %}
 	<h1>{% trans "VHosts" %}</h1>
 
 	{% bootstrap_messages %}
 
-	<a href="{% url "web_vhost_add" %}" class="btn btn-success pull-right">{% bootstrap_icon "plus" %} New</a>
+	<a href="{% url "web_vhost_add" %}" class="btn btn-success float-end mb-2"><i class="bi bi-plus-lg"></i> New</a>
 
 	{% if object_list %}
-	<table class="table table-striped table-condensed table-hover">
+	<table class="table table-striped table-sm table-hover">
 		<thead>
 		<tr>
 			<th>{% trans "VHost" %}</th>
@@ -24,32 +24,32 @@
 		{% for vhost in object_list %}
 		<tr>
 			<td><a href="{% url "web_vhost_update" vhost.pk %}">{{ vhost }}</a></td>
-			<td>{% if vhost.is_enabled %}{% bootstrap_icon "ok" %}{% else %}{% bootstrap_icon "remove" %}{% endif %}</td>
-			<td>{% if vhost.cert %}{% bootstrap_icon "ok" %}{% else %}{% bootstrap_icon "remove" %}{% endif %}</td>
+			<td>{% if vhost.is_enabled %}<i class="bi bi-check-lg"></i>{% else %}<i class="bi bi-x-lg"></i>{% endif %}</td>
+			<td>{% if vhost.cert %}<i class="bi bi-check-lg"></i>{% else %}<i class="bi bi-x-lg"></i>{% endif %}</td>
 			<td>
 				{% if vhost.defaultvhost_set.count %}
-					{% bootstrap_icon "ok" %}
-					<form action="{% url "web_vhost_catchall_delete" vhost.defaultvhost_set.get.pk %}" method="post" class="pull-right">
+					<i class="bi bi-check-lg"></i>
+					<form action="{% url "web_vhost_catchall_delete" vhost.defaultvhost_set.get.pk %}" method="post" class="float-end">
 						{% csrf_token %}
-						<input type="submit" value="{% trans "Delete Catch-All" %}" class="btn btn-xs btn-default"/>
+						<input type="submit" value="{% trans "Delete Catch-All" %}" class="btn btn-sm btn-secondary"/>
 					</form>
 				{% else %}
-					{% bootstrap_icon "remove" %}
-					<form action="{% url "web_vhost_catchall_set" vhost.pk %}" method="post" class="pull-right">
+					<i class="bi bi-x-lg"></i>
+					<form action="{% url "web_vhost_catchall_set" vhost.pk %}" method="post" class="float-end">
 						{% csrf_token %}
-						<input type="submit" value="{% trans "Set Catch-All" %}" class="btn btn-xs btn-default"/>
+						<input type="submit" value="{% trans "Set Catch-All" %}" class="btn btn-sm btn-secondary"/>
 					</form>
 				{% endif %}
 			</td><td>
-				<a href="{% url "web_vhost_alias_list" vhost.pk %}" class="btn btn-xs btn-default">{% trans "Alias" %}</a>
-				<a href="{% url "web_vhost_errorlog_list" vhost.pk %}" class="btn btn-xs btn-default">{% trans "Error Log" %}</a>
+				<a href="{% url "web_vhost_alias_list" vhost.pk %}" class="btn btn-sm btn-secondary">{% trans "Alias" %}</a>
+				<a href="{% url "web_vhost_errorlog_list" vhost.pk %}" class="btn btn-sm btn-secondary">{% trans "Error Log" %}</a>
 				{% if settings.KUMQUAT_USE_ZFS and settings.KUMQUAT_USE_0RPC %}
-				<a href="{% url "web_vhost_snapshot_list" vhost.pk %}" class="btn btn-xs btn-default">{% trans "Snapshots" %}</a>
+				<a href="{% url "web_vhost_snapshot_list" vhost.pk %}" class="btn btn-sm btn-secondary">{% trans "Snapshots" %}</a>
 				{% endif %}
 			</td><td>
-				<form action="{% url "web_vhost_delete" vhost.pk %}" method="post" class="pull-left confirm-delete" data-name="{% trans "Delete VHost" %}" data-value="{{ vhost }}">
+				<form action="{% url "web_vhost_delete" vhost.pk %}" method="post" class="float-start confirm-delete" data-name="{% trans "Delete VHost" %}" data-value="{{ vhost }}">
 					{% csrf_token %}
-					<input type="submit" value="{% trans "Delete" %}" class="btn btn-xs btn-danger"/>
+					<input type="submit" value="{% trans "Delete" %}" class="btn btn-sm btn-danger"/>
 				</form>
 			</td>
 		</tr>

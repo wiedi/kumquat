@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% load bootstrap3 %}
+{% load django_bootstrap5 %}
 
 {% block content %}
 	<h1>{% blocktrans %}Alias for {{ vhost }}{% endblocktrans %}</h1>
 
 	{% bootstrap_messages %}
 
-	<a href="{% url 'web_vhost_alias_add' vhost.pk %}" class="btn btn-success pull-right">{% bootstrap_icon "plus" %} New</a>
+	<a href="{% url 'web_vhost_alias_add' vhost.pk %}" class="btn btn-success float-end mb-2"><i class="bi bi-plus-lg"></i> New</a>
 
 	{% if object_list %}
-	<table class="table table-striped table-condensed table-hover">
+	<table class="table table-striped table-sm table-hover">
 		<thead>
 		<tr>
 			<th>{% trans "Name" %}</th>
@@ -20,9 +20,9 @@
 		<tr>
 			<td>{{ alias }}</a></td>
 			<td>
-				<form action="{% url 'web_vhost_alias_delete' alias.pk %}" method="post" class="pull-left confirm-delete" data-name="{% trans "Delete Alias" %}" data-value="{{ alias }}">
+				<form action="{% url 'web_vhost_alias_delete' alias.pk %}" method="post" class="float-start confirm-delete" data-name="{% trans "Delete Alias" %}" data-value="{{ alias }}">
 					{% csrf_token %}
-					<input type="submit" value="{% trans 'Delete' %}" class="btn btn-xs btn-danger"/>
+					<input type="submit" value="{% trans 'Delete' %}" class="btn btn-sm btn-danger"/>
 				</form>
 			</td>
 		</tr>
