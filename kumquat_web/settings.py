@@ -102,7 +102,8 @@ DATABASES = {
 		'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
 	},
 	'kumquat_mysql': {
-		'ENGINE':   'django.db.backends.mysql',
+		'ENGINE':   'django.db.backends.dummy',
+		#'ENGINE':   'django.db.backends.mysql',
 		'HOST':     '127.0.0.1',
 		'USER':     'root',
 		'PASSWORD': 'qwe123',
